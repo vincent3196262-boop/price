@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3 秒隨手記帳</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="隨手記帳">
+<meta name="theme-color" content="#F6F1E7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222624" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%20180%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20fill%3D%22%23F6F1E7%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2230%22%20width%3D%22104%22%20height%3D%22126%22%20rx%3D%2212%22%20fill%3D%22%23FFFCF4%22%20stroke%3D%22%232B2623%22%20stroke-width%3D%227%22/%3E%3Cpath%20d%3D%22M68%2066h56M68%2092h56M68%20118h34%22%20stroke%3D%22%232B2623%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M30%2052h24M30%2080h24M30%20108h24M30%20136h24%22%20stroke%3D%22%232B2623%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<!-- iOS 主畫面圖示不支援 SVG，這裡是同一張圖的 180×180 PNG -->
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<meta name="claude:search" content="手繪筆記本風格的極簡記帳網頁。用內建數字鍵盤輸入金額，點一下分類就存檔，可加備註，看今日花費、本月剩餘預算與明細，並以 JSON 備份還原。又稱記帳本、記帳 App、expense tracker。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=LXGW+WenKai+TC:wght@400;700&family=Patrick+Hand&display=swap">
+<style>
+:root{
+  --paper:#F6F1E7;--card:#FFFCF4;--ink:#2B2623;--soft:#6B625B;--red:#B3261E;--dot:rgba(43,38,35,.13);--desk:#E7DFD0;--shadow:rgba(43,38,35,.28);
+  --c1:#FBEC9A;--c2:#D3EDB4;--c3:#FFD2A6;--c4:#C2E2F6;--c5:#F9CDD9;
+  --hand:'Patrick Hand','LXGW WenKai TC','Noto Sans TC',system-ui,sans-serif;
+  --num:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --r1:255px 15px 225px 15px/15px 225px 15px 255px;
+  --r2:15px 225px 15px 255px/255px 15px 225px 15px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --paper:#222624;--card:#2A2F2C;--ink:#EDE8D9;--soft:#B5B1A3;--red:#FF9A8F;--dot:rgba(237,232,217,.09);--desk:#161817;--shadow:rgba(0,0,0,.6);
+  --c1:#564F27;--c2:#35502F;--c3:#5C412A;--c4:#2B475A;--c5:#57333F;}}
+:root[data-theme=dark]{
+  --paper:#222624;--card:#2A2F2C;--ink:#EDE8D9;--soft:#B5B1A3;--red:#FF9A8F;--dot:rgba(237,232,217,.09);--desk:#161817;--shadow:rgba(0,0,0,.6);
+  --c1:#564F27;--c2:#35502F;--c3:#5C412A;--c4:#2B475A;--c5:#57333F;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{background:var(--desk);color:var(--ink);font-family:var(--hand)}
+body{display:flex;justify-content:center}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:focus-visible{outline:3px dashed var(--ink);outline-offset:3px}
+.page{width:100%;max-width:430px;height:100vh;height:100dvh;min-height:560px;display:flex;flex-direction:column;gap:10px;
+  padding:env(safe-area-inset-top) 14px calc(10px + env(safe-area-inset-bottom));
+  background:var(--paper) radial-gradient(var(--dot) 1.2px,transparent 1.3px) 0 0/20px 20px}
+@media (min-width:600px) and (hover:hover){
+  .page{height:calc(100dvh - 32px);max-height:860px;margin-top:16px;transform:rotate(-.4deg);box-shadow:0 8px 30px var(--shadow);border-radius:6px}}
+.binding{height:20px;flex:none;display:flex;justify-content:space-around;margin:0 6px}
+.binding i{width:9px;height:18px;border:2px solid var(--ink);border-top-width:3px;border-radius:6px;background:linear-gradient(transparent 55%,var(--ink) 56% 70%,transparent 71%);opacity:.7}
+
+/* 手繪框：濾鏡只套在框線的偽元素上，文字不會扭曲 */
+.sk{position:relative;isolation:isolate}
+.sk::before{content:"";position:absolute;inset:0;z-index:-1;border:2px solid var(--ink);border-radius:var(--r1);background:var(--bg,var(--card));box-shadow:var(--sh,3px 3px 0 var(--shadow))}
+.sk:nth-child(even)::before{border-radius:var(--r2)}
+.rough .sk::before{filter:url(#pencil)}
+
+.stats{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;padding:10px 14px;flex:none}
+.label{font-size:15px;color:var(--soft);display:flex;align-items:center;gap:4px;min-height:28px}
+.big{font:800 34px/1.25 var(--num);font-variant-numeric:tabular-nums;letter-spacing:-1px;white-space:nowrap}
+.remain{text-align:right}
+.remain .label{justify-content:flex-end}
+#gear{width:32px;height:32px;font-size:19px;margin:-4px -6px -4px 0}
+#remainBtn{position:relative;font:800 24px/1.6 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 6px}
+#remainBtn svg{position:absolute;left:-6px;top:-5px;width:calc(100% + 12px);height:calc(100% + 10px);fill:none;stroke:var(--red);stroke-width:2;pointer-events:none;display:none;overflow:visible}
+.warn #remainBtn{color:var(--red);text-decoration:underline wavy var(--red) 1.5px;text-underline-offset:5px}
+.warn #remainBtn svg{display:block}
+.warn #remainLabel{color:var(--red);font-weight:700}
+#open{grid-column:1/-1;border-top:2px dashed var(--dot);padding-top:6px;min-height:36px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+
+#note{flex:none;width:100%;height:30px;border:0;border-bottom:1.5px dashed var(--soft);border-radius:0;background:transparent;color:var(--ink);font:16px var(--hand);padding:0 4px}
+#note::placeholder{color:var(--soft);opacity:.75}
+#note:focus{outline:0;border-bottom:2px solid var(--ink)}
+.what{min-width:0;flex:1}
+.what small{display:block;font-size:13px;color:var(--soft);padding:0 4px;overflow-wrap:anywhere}
+#ask{font-size:18px;line-height:1.6}
+.amount{flex:1;min-height:64px;display:flex;align-items:center;gap:8px}
+.screen{flex:1;min-width:0;text-align:right;border-bottom:2.5px solid var(--ink);padding:0 4px;font:800 clamp(38px,12.5vw,52px)/1.35 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
+.screen.zero{opacity:.35}
+.mini{width:52px;height:52px;flex:none;font:800 22px var(--num);--sh:2px 2px 0 var(--shadow)}
+.shake{animation:shake .32s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;flex:none}
+.cat{grid-column:span 2;height:66px;font-size:23px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px}
+.cat:nth-child(n+4){grid-column:span 3}
+.cat small{font:600 10px var(--num);opacity:.55;position:absolute;right:9px;bottom:5px;display:none}
+@media (hover:hover){.cat small{display:block}}
+.cat svg{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;pointer-events:none;opacity:0}
+.cat.done svg{opacity:1}
+.cat.done path{stroke-dasharray:100;animation:draw .5s ease-out}
+@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:none}
+.key{height:clamp(46px,7.2dvh,60px);font:800 26px var(--num);border:2px solid var(--ink);border-radius:var(--r1);background:var(--card);box-shadow:2px 3px 0 var(--shadow)}
+.key:nth-child(even){border-radius:var(--r2)}
+.key:active,.key.hit,.mini:active,.cat:active,.cat.hit{transform:translate(1px,2px)}
+.key:active,.key.hit{box-shadow:0 0 0 var(--shadow);background:var(--c1)}
+.mini:active,.cat:active,.cat.hit{--sh:0 0 0 var(--shadow)}
+
+#toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top));transform:translateX(-50%);z-index:30;width:max-content;max-width:92vw;display:flex;gap:12px;align-items:center;padding:9px 16px;background:var(--ink);color:var(--paper);border-radius:var(--r2);font-size:17px}
+#toast button{color:var(--paper);text-decoration:underline;font-weight:700;min-height:32px;padding:0 4px}
+
+.veil{position:fixed;inset:0;z-index:20;background:rgba(20,18,16,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:430px;max-height:86dvh;display:flex;flex-direction:column;gap:10px;background:var(--paper);border:2px solid var(--ink);border-bottom:0;border-radius:22px 18px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+.sheet header{display:flex;justify-content:space-between;align-items:center;font-size:21px;font-weight:700}
+.btn{min-height:42px;padding:0 14px;border:2px solid var(--ink);border-radius:var(--r1);background:var(--card);font-size:16px}
+.btn[aria-pressed=true]{background:var(--c1)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sum{margin-left:auto;font:800 18px var(--num)}
+#list{overflow:auto;flex:1;min-height:120px}
+#list h3{font:600 14px var(--num);color:var(--soft);padding:10px 0 2px;display:flex;justify-content:space-between}
+.item{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1.5px solid var(--dot);font-size:18px}
+.item time{font:600 13px var(--num);color:var(--soft)}
+.tag{background:linear-gradient(transparent 45%,var(--tc) 45% 92%,transparent 92%);padding:0 4px}
+.item b{flex:none;font:800 18px var(--num)}
+.item button{width:40px;height:40px;font-size:20px;color:var(--soft)}
+.empty{text-align:center;color:var(--soft);padding:32px 0}
+#copyBox{width:100%;height:90px;font:12px var(--num);background:var(--card);color:var(--ink)}
+#bval{font:800 40px var(--num);text-align:right;border-bottom:2.5px solid var(--ink)}
+#print{display:none}
+
+@media (max-height:640px){
+  .page{gap:5px;min-height:540px}#note{height:26px}.stats{padding:4px 12px}.label{min-height:22px}.big{font-size:28px}#open{min-height:30px;padding-top:2px}
+  .amount{min-height:46px}.screen{font-size:36px}.mini{width:46px;height:46px}.cats{gap:6px}.cat{height:48px;font-size:20px}.pad{gap:6px}.key{height:42px;font-size:23px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sk::before{filter:none!important}.page{transform:none!important}}
+@media print{
+  :root,:root[data-theme],body{background:#fff!important;color:#000!important}
+  body{display:block}
+  .page,.veil,#toast{display:none!important}
+  #print{display:block;padding:8mm;width:100%;color:#000}
+  #print h1{font-size:20px;margin-bottom:8px}
+  #print table{width:100%;border-collapse:collapse;margin-top:8px}
+  #print th,#print td{border-bottom:1px solid #999;padding:5px 4px;text-align:left}
+  #print td{overflow-wrap:anywhere}
+  #print td:last-child,#print th:last-child{text-align:right;font-family:var(--num)}
+  #print tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pencil" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+<main class="page">
+  <div class="binding" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <section class="stats sk">
+    <div><div class="label">今日花費</div><div class="big" id="today">$0</div></div>
+    <div class="remain" id="remainBox">
+      <div class="label"><span id="remainLabel">本月剩餘</span><button id="gear" aria-label="設定每月總預算">⚙︎</button></div>
+      <button id="remainBtn" aria-label="修改每月總預算"><span id="remain">$15,000</span>
+        <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M12 7C40-2 88 1 97 16S76 40 43 39 1 32 3 20 22 3 66 4"/></svg></button>
+    </div>
+    <button id="open"><span>📒 明細</span><span id="count">還沒有紀錄 ›</span></button>
+  </section>
+
+  <input id="note" type="text" placeholder="備註（選填）" maxlength="30" autocomplete="off" enterkeyhint="done" aria-label="備註（選填）">
+
+  <section class="amount" id="amountBox">
+    <button class="mini sk" data-k="C" aria-label="清除">C</button>
+    <output class="screen zero" id="screen" aria-live="polite">0</output>
+    <button class="mini sk" data-k="B" aria-label="退格">⌫</button>
+  </section>
+
+  <section class="cats" id="cats" aria-label="點分類直接存檔"></section>
+  <section class="pad" id="pad" aria-label="數字鍵盤"></section>
+</main>
+
+<div id="toast" role="status" hidden><span id="msg"></span><button id="undo" hidden>復原</button></div>
+
+<div class="veil" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="記帳明細">
+    <header>記帳明細<button class="btn" data-close>關閉</button></header>
+    <div class="row"><button class="btn" id="fMonth" aria-pressed="true">本月</button><button class="btn" id="fAll" aria-pressed="false">全部</button><span class="sum" id="sum"></span></div>
+    <div id="list"></div>
+    <textarea id="copyBox" readonly hidden aria-label="匯出內容"></textarea>
+    <div class="row"><button class="btn" id="csv">匯出 CSV</button><button class="btn" id="prn">列印本頁帳單</button><button class="btn" id="jsonOut">匯出 JSON</button><button class="btn" id="jsonIn">匯入 JSON</button></div>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+</div>
+
+<div class="veil" id="budgetDlg" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="每月總預算">
+    <header>每月總預算<button class="btn" data-close>取消</button></header>
+    <div id="bval">0</div>
+    <div class="pad" id="bpad"></div>
+    <button class="btn" id="bsave">儲存預算</button>
+  </div>
+</div>
+
+<div class="veil" id="importDlg" hidden>
+  <div class="sheet" role="alertdialog" aria-modal="true" aria-label="確認匯入">
+    <header>覆蓋現有紀錄？<button class="btn" data-close>取消</button></header>
+    <p id="ask"></p>
+    <button class="btn" id="doImport">確定覆蓋</button>
+  </div>
+</div>
+
+<div id="print"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const MAX = 9999999, KEY_E = 'quickledger.entries.v1', KEY_B = 'quickledger.budget.v1';
+const CATS = [['早餐','🥪','--c1'],['午餐','🍱','--c2'],['晚餐','🍜','--c3'],['交通','🚌','--c4'],['購物','🛍️','--c5']];
+const nf = new Intl.NumberFormat('zh-TW');
+const money = n => (n < 0 ? '-$' : '$') + nf.format(Math.abs(n));
+const pad2 = n => String(n).padStart(2,'0');
+const day = t => { const d = new Date(t); return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; };
+const clock = t => { const d = new Date(t); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
+const noteOf = e => typeof e.note === 'string' ? e.note : '';
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+
+/* ---------- 儲存 ---------- */
+let entries = [], budget = 15000, amount = 0, draft = 0, filter = 'month';
+const valid = e => e && Number.isInteger(e.a) && e.a > 0 && e.a <= MAX && Number.isFinite(e.t) && CATS[e.c];
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY_E);
+    let list = [];
+    if (raw) {
+      try { list = JSON.parse(raw); if (!Array.isArray(list)) throw 0; }
+      catch { localStorage.setItem(KEY_E + '.damaged', raw); list = []; }
+    }
+    entries = list.filter(valid);
+    const b = Number(localStorage.getItem(KEY_B));
+    budget = Number.isInteger(b) && b > 0 && b <= MAX ? b : 15000;
+  } catch { toast('這個瀏覽器不允許儲存，關閉後紀錄會消失'); }
+}
+function save(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
+}
+
+/* ---------- 畫面 ---------- */
+const monthList = () => { const m = day(Date.now()).slice(0,7); return entries.filter(e => day(e.t).startsWith(m)); };
+const total = list => list.reduce((s,e) => s + e.a, 0);
+function fit(node, base) {
+  node.style.fontSize = base ? base + 'px' : '';
+  let size = parseFloat(getComputedStyle(node).fontSize);
+  const box = node.id === 'remain' ? $('remainBox') : node;
+  while (size > 14 && (node.id === 'remain' ? node.offsetWidth + 14 > box.clientWidth : node.scrollWidth > node.clientWidth))
+    node.style.fontSize = (size -= 2) + 'px';
+}
+function renderAmount() {
+  $('screen').textContent = nf.format(amount);
+  $('screen').classList.toggle('zero', amount === 0);
+  fit($('screen'));
+}
+function render() {
+  const today = day(Date.now()), month = monthList();
+  const left = budget - total(month);
+  const todays = entries.filter(e => day(e.t) === today);
+  $('today').textContent = money(total(todays));
+  $('remain').textContent = money(left);
+  $('remainBox').classList.toggle('warn', left < budget * 0.2);
+  $('remainLabel').textContent = left < 0 ? '本月超支' : left < budget * 0.2 ? '預算快用完' : '本月剩餘';
+  $('count').textContent = todays.length ? `今天 ${todays.length} 筆 ›` : '今天還沒記 ›';
+  fit($('today')); 
+  $('remain').style.fontSize = ''; fit($('remain'), 24);
+  if (!$('drawer').hidden) renderList();
+}
+function renderList() {
+  const items = (filter === 'month' ? monthList() : entries).slice().sort((a,b) => b.t - a.t);
+  $('sum').textContent = money(total(items));
+  $('fMonth').setAttribute('aria-pressed', filter === 'month');
+  $('fAll').setAttribute('aria-pressed', filter === 'all');
+  $('list').replaceChildren();
+  if (!items.length) $('list').append(el('p','這一頁還是空白的，輸入金額再點分類就記好了。','empty'));
+  const sums = {};
+  items.forEach(e => sums[day(e.t)] = (sums[day(e.t)] || 0) + e.a);
+  let last = '';
+  for (const e of items) {
+    const d = day(e.t);
+    if (d !== last) { const h = el('h3'); h.append(el('span', d), el('span', money(sums[d]))); $('list').append(h); last = d; }
+    const row = el('div', null, 'item'), tag = el('span', CATS[e.c][0], 'tag'), del = el('button','✕');
+    tag.style.setProperty('--tc', `var(${CATS[e.c][2]})`);
+    del.setAttribute('aria-label', `刪除 ${CATS[e.c][0]} ${e.a}`);
+    del.onclick = () => remove(e.id);
+    const what = el('div', null, 'what');
+    what.append(tag);
+    if (noteOf(e)) what.append(el('small', noteOf(e)));
+    row.append(el('time', clock(e.t)), what, el('b', money(e.a)), del);
+    $('list').append(row);
+  }
+}
+
+/* ---------- 提示 ---------- */
+let toastTimer, undoFn;
+function toast(text, undo, ms = 4000) {
+  clearTimeout(toastTimer);
+  $('msg').textContent = text;
+  undoFn = undo;
+  $('undo').hidden = !undo;
+  $('toast').hidden = false;
+  toastTimer = setTimeout(() => $('toast').hidden = true, undo ? ms : 2000);
+}
+$('undo').onclick = () => { const f = undoFn; undoFn = null; $('toast').hidden = true; if (f) f(); };
+function shake(node) { node.classList.remove('shake'); void node.offsetWidth; node.classList.add('shake'); }
+
+/* ---------- 輸入 ---------- */
+function typed(value, k) {
+  if (k === 'C') return 0;
+  if (k === 'B') return Math.floor(value / 10);
+  const next = value * (k === '00' ? 100 : 10) + (k === '00' ? 0 : Number(k));
+  return next > MAX ? null : next;
+}
+function press(k) {
+  const next = typed(amount, k);
+  if (next === null) { shake($('amountBox')); toast('金額上限是 9,999,999'); return; }
+  amount = next; renderAmount();
+}
+function budgetPress(k) {
+  const next = typed(draft, k);
+  if (next === null) { shake($('bval')); toast('預算上限是 9,999,999'); return; }
+  draft = next; $('bval').textContent = nf.format(draft);
+}
+
+/* ---------- 記帳 ---------- */
+const locked = [];
+function record(c) {
+  const btn = $('cats').children[c];
+  if (locked[c]) return;
+  if (amount === 0) { shake($('amountBox')); toast('請先輸入金額'); return; }
+  locked[c] = true; setTimeout(() => locked[c] = false, 250);
+  load();
+  const entry = { id: Date.now().toString(36) + Math.random().toString(36).slice(2,7), a: amount, c, t: Date.now() };
+  const note = $('note').value.trim();
+  if (note) entry.note = note;
+  entries.push(entry);
+  if (!save(KEY_E, entries)) { entries.pop(); toast('儲存失敗，金額先幫你留著'); return; }
+  amount = 0; $('note').value = ''; $('note').blur(); renderAmount(); render();
+  btn.classList.remove('done'); void btn.offsetWidth; btn.classList.add('done');
+  clearTimeout(btn._t); btn._t = setTimeout(() => btn.classList.remove('done'), 900);
+  if (navigator.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate(15);
+  toast(`✓ 已記 ${CATS[c][0]} ${money(entry.a)}`, () => remove(entry.id, true));
+}
+function remove(id, silent) {
+  load();
+  const gone = entries.find(e => e.id === id);
+  if (!gone) return;
+  entries = entries.filter(e => e.id !== id);
+  save(KEY_E, entries); render();
+  if (silent) { amount = gone.a; $('note').value = noteOf(gone); renderAmount(); toast('已復原，金額放回輸入框'); }
+  else toast(`已刪除 ${CATS[gone.c][0]} ${money(gone.a)}`, () => { load(); entries.push(gone); save(KEY_E, entries); render(); });
+}
+
+/* ---------- 建立按鍵 ---------- */
+function makeKeys(box, fn) {
+  for (const k of ['1','2','3','4','5','6','7','8','9','C','0','00']) {
+    const b = el('button', k === 'C' ? '清除' : k, 'key');
+    b.dataset.key = k;
+    b.onclick = () => fn(k);
+    box.append(b);
+  }
+}
+makeKeys($('pad'), press);
+makeKeys($('bpad'), budgetPress);
+CATS.forEach(([name, icon, color], i) => {
+  const b = el('button', null, 'cat sk');
+  b.style.setProperty('--bg', `var(${color})`);
+  b.title = `Shift+${i+1}`;
+  b.append(el('span', icon), el('span', name), el('small', '⇧' + (i+1)));
+  b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M14 9C45-1 92 4 97 27S70 60 36 57 0 42 4 26 30 3 72 5"/><path pathLength="100" vector-effect="non-scaling-stroke" d="M70 16l8 9 15-20"/></svg>');
+  b.onclick = () => record(i);
+  $('cats').append(b);
+});
+document.querySelectorAll('.mini').forEach(b => b.onclick = () => press(b.dataset.k));
+/* 改按數字鍵時收起系統鍵盤；Enter 只結束備註輸入（選字中的 Enter 不算） */
+[$('pad'), $('amountBox')].forEach(box => box.addEventListener('pointerdown', () => $('note').blur()));
+$('note').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) e.target.blur(); });
+
+/* ---------- 視窗 ---------- */
+let opener = null, pending = null;
+const openVeil = id => { opener = document.activeElement; $(id).hidden = false; $(id).querySelector('[data-close]').focus(); };
+const closeVeils = () => { $('drawer').hidden = $('budgetDlg').hidden = $('importDlg').hidden = true; pending = null; $('copyBox').hidden = true; opener?.blur(); };
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = closeVeils);
+document.querySelectorAll('.veil').forEach(v => v.onclick = e => { if (e.target === v) closeVeils(); });
+$('open').onclick = () => { openVeil('drawer'); renderList(); };
+$('fMonth').onclick = () => { filter = 'month'; renderList(); };
+$('fAll').onclick = () => { filter = 'all'; renderList(); };
+const openBudget = () => { draft = budget; openVeil('budgetDlg'); $('bval').textContent = nf.format(draft); };
+$('gear').onclick = $('remainBtn').onclick = openBudget;
+function saveBudget() {
+  if (!draft) { shake($('bval')); toast('預算要大於 0'); return; }
+  if (!save(KEY_B, draft)) { toast('儲存失敗'); return; }
+  budget = draft; closeVeils(); render(); toast(`每月預算改為 ${money(budget)}`);
+}
+$('bsave').onclick = saveBudget;
+
+/* ---------- 實體鍵盤 ---------- */
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Escape') { if (!$('drawer').hidden || !$('budgetDlg').hidden || !$('importDlg').hidden) closeVeils(); else press('C'); return; }
+  if (!$('drawer').hidden || !$('importDlg').hidden) return;
+  const inBudget = !$('budgetDlg').hidden, fn = inBudget ? budgetPress : press;
+  const shortcut = e.shiftKey && /^(Digit|Numpad)([1-5])$/.exec(e.code);
+  if (shortcut) { e.preventDefault(); if (!inBudget && !e.repeat) record(shortcut[2] - 1); return; }
+  if (/^[0-9]$/.test(e.key) || e.key === 'Backspace') {
+    e.preventDefault();
+    fn(e.key === 'Backspace' ? 'B' : e.key);
+    const b = (inBudget ? $('bpad') : $('pad')).querySelector(`[data-key="${e.key}"]`);
+    if (b) { b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 100); }
+  } else if (e.key === 'Enter' && inBudget && !e.target.closest('button')) saveBudget();
+});
+
+/* ---------- 匯出與列印 ---------- */
+const hosted = !!window.claude?.use;
+let downloads = null;
+if (hosted) { $('prn').hidden = true; window.claude.use('downloads').then(d => downloads = d, () => {}); }
+/* 逗號、引號、換行要加引號；= + - @ 開頭加 ' 以免試算表當成公式執行 */
+const csvCell = v => { if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v; };
+function csvText() {
+  return '\uFEFF' + ['日期,時間,分類,金額,備註', ...entries.slice().sort((a,b) => a.t - b.t).map(e => [day(e.t), clock(e.t), CATS[e.c][0], e.a, csvCell(noteOf(e))].join(','))].join('\r\n');
+}
+async function exportFile(filename, data, type) {
+  if (!hosted) {
+    const a = el('a'); a.href = URL.createObjectURL(new Blob([data], {type})); a.download = filename;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    return;
+  }
+  try { if (!downloads) throw 0; await downloads.save({ filename, data }); }
+  catch { $('copyBox').value = data.replace(/^\uFEFF/, ''); $('copyBox').hidden = false; $('copyBox').select(); toast('沒有下載成功，可複製下方文字'); }
+}
+$('csv').onclick = () => {
+  load();
+  if (!entries.length) { toast('還沒有紀錄可以匯出'); return; }
+  exportFile(`記帳_${day(Date.now())}.csv`, csvText(), 'text/csv;charset=utf-8');
+};
+$('jsonOut').onclick = () => {
+  load();
+  exportFile(`記帳備份_${day(Date.now())}.json`, JSON.stringify({ budget, entries }, null, 2), 'application/json');
+};
+
+/* 匯入：接受 entries 陣列，或 { entries, budget? }；任何一筆不合格就整份拒絕 */
+function parseBackup(text) {
+  const data = JSON.parse(text.replace(/^\uFEFF/, ''));
+  const list = Array.isArray(data) ? data : data?.entries;
+  if (!Array.isArray(list)) throw new Error('找不到紀錄陣列');
+  const ids = new Set();
+  const clean = list.map((e, i) => {
+    const ok = valid(e) && Number.isInteger(e.c) && typeof e.id === 'string' && e.id && !ids.has(e.id) &&
+      !Number.isNaN(new Date(e.t).getTime()) && (e.note === undefined || (typeof e.note === 'string' && e.note.length <= 30));
+    if (!ok) throw new Error(`第 ${i + 1} 筆不符合格式`);
+    ids.add(e.id);
+    const out = { id: e.id, a: e.a, c: e.c, t: e.t };
+    if (e.note) out.note = e.note;
+    return out;
+  });
+  const b = Array.isArray(data) ? undefined : data.budget;
+  if (b !== undefined && !(Number.isInteger(b) && b > 0 && b <= MAX)) throw new Error('預算數值不正確');
+  return { entries: clean, budget: b };
+}
+$('jsonIn').onclick = () => $('file').click();
+$('file').onchange = async () => {
+  const file = $('file').files[0];
+  $('file').value = '';
+  if (!file) return;
+  try {
+    if (file.size > 5e6) throw new Error('檔案超過 5 MB');
+    const next = parseBackup(await file.text());
+    load();
+    pending = next;
+    $('ask').textContent = `現有 ${entries.length} 筆紀錄會被備份檔的 ${next.entries.length} 筆取代` +
+      (next.budget ? `，每月預算改為 ${money(next.budget)}。` : '，預算維持不變。');
+    $('importDlg').hidden = false;
+    $('importDlg').querySelector('[data-close]').focus();
+  } catch (err) {
+    toast('匯入失敗：' + (err instanceof SyntaxError ? '不是有效的 JSON' : err.message));
+  }
+};
+function replaceData(list, b) {
+  const oldE = entries, oldB = budget;
+  if (!save(KEY_E, list)) return false;
+  if (!save(KEY_B, b)) { save(KEY_E, oldE); return false; }
+  entries = list; budget = b; render();
+  return true;
+}
+$('doImport').onclick = () => {
+  if (!pending) return;
+  load();
+  const before = { entries: entries.slice(), budget }, next = pending;
+  $('importDlg').hidden = true; pending = null;
+  if (!replaceData(next.entries, next.budget ?? budget)) { toast('儲存失敗，原紀錄沒有變動'); return; }
+  toast(`已匯入 ${next.entries.length} 筆`, () => { if (replaceData(before.entries, before.budget)) toast('已還原匯入前的紀錄'); }, 8000);
+};
+function buildPrint() {
+  const items = (filter === 'month' ? monthList() : entries).slice().sort((a,b) => a.t - b.t);
+  const table = el('table'), head = el('tr');
+  ['日期','時間','分類','備註','金額'].forEach(h => head.append(el('th', h)));
+  table.append(head);
+  items.forEach(e => { const tr = el('tr'); [day(e.t), clock(e.t), CATS[e.c][0], noteOf(e), money(e.a)].forEach(v => tr.append(el('td', v))); table.append(tr); });
+  $('print').replaceChildren(el('h1', filter === 'month' ? `${day(Date.now()).slice(0,7)} 帳單` : '全部帳單'), el('p', `共 ${items.length} 筆，合計 ${money(total(items))}`), table);
+}
+addEventListener('beforeprint', buildPrint);
+$('prn').onclick = () => { buildPrint(); window.print(); };
+
+/* ---------- 啟動 ---------- */
+const weak = navigator.hardwareConcurrency <= 2 || navigator.deviceMemory <= 2;
+if (!weak && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rough');
+load(); render(); renderAmount();
+addEventListener('storage', () => { load(); render(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { load(); render(); } });
+addEventListener('resize', () => { render(); renderAmount(); });
+document.fonts?.ready.then(() => { render(); renderAmount(); });
+setInterval(render, 30000); /* 跨日、跨月自動更新 */
+window.claude?.hot?.snapshot?.(() => ({ amount, note: $('note').value }));
+const restore = s => { if (typeof s?.note === 'string') $('note').value = s.note.slice(0,30); if (Number.isInteger(s?.amount) && s.amount >= 0 && s.amount <= MAX) { amount = s.amount; renderAmount(); } };
+if (window.claude?.hot?.ready) window.claude.hot.ready(restore); else restore(window.claude?.hot?.data);
+</script>
+</body>
+</html>
